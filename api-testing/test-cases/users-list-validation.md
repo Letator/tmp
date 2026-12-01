@@ -90,9 +90,13 @@ pm.test("All emails match the basic email format", function () {
 
 ## Test Execution Results
 
-**Previous execution:** 6 tests passed.
+**Latest execution:** 6 tests passed.
 
-The updated script adds an integer validation to the unique ID check. The collection should be run again to confirm the final version.
+## Evidence and Collection
+
+- [Postman test results](../evidence/users-list-validation/users-list-validation-results.png)
+- [Postman test script](../evidence/users-list-validation/users-list-validation-script.png)
+- [Postman collection (Collection v2.1)](../postman/QA-Learning.postman_collection.json)
 
 ## Notes
 
