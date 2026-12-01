@@ -1,0 +1,178 @@
+{
+  "info": {
+    "_postman_id": "770ebab4-5a86-4c82-9ca5-d926c3d6efeb",
+    "name": "QA Learning",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53202759",
+    "_collection_link": "https://go.postman.co/collection/53202759-770ebab4-5a86-4c82-9ca5-d926c3d6efeb?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get all users",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const users = pm.response.json();",
+              "",
+              "pm.test(\"Response is an array\", function () {",
+              "    pm.expect(users).to.be.an(\"array\");",
+              "});",
+              "",
+              "pm.test(\"First user ID is saved\", function () {",
+              "    pm.expect(users).to.be.an(\"array\");",
+              "    pm.expect(users.length).to.be.above(0);",
+              "",
+              "    pm.collectionVariables.set(\"testUserId\", users[0].id);",
+              "",
+              "    pm.expect(pm.collectionVariables.get(\"testUserId\"))",
+              "        .to.eql(users[0].id);",
+              "});",
+              "",
+              "pm.test(\"All user IDs are unique and numeric\", function () {",
+              "    pm.expect(users).to.be.an(\"array\");",
+              "",
+              "    const ids = users.map(user => user.id);",
+              "",
+              "    pm.expect(ids.every(id => Number.isInteger(id))).to.be.true;",
+              "    pm.expect(new Set(ids).size).to.eql(users.length);",
+              "});",
+              "",
+              "pm.test(\"All user names are not empty\", function () {",
+              "    pm.expect(users).to.be.an(\"array\");",
+              "",
+              "    const allNamesValid = users.every(user =>",
+              "        typeof user.name === \"string\" &&",
+              "        user.name.trim() !== \"\"",
+              "    );",
+              "",
+              "    pm.expect(allNamesValid).to.be.true;",
+              "});",
+              "",
+              "pm.test(\"All emails match the basic email format\", function () {",
+              "    pm.expect(users).to.be.an(\"array\");",
+              "",
+              "    const emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;",
+              "",
+              "    const allEmailsValid = users.every(user =>",
+              "        typeof user.email === \"string\" &&",
+              "        emailRegex.test(user.email)",
+              "    );",
+              "",
+              "    pm.expect(allEmailsValid).to.be.true;",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/users",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get user by ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"User ID is 1\", function () {\r\n    pm.expect(pm.response.json().id).to.eql(1);\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/users/{{testUserId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users",
+            "{{testUserId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create user",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const jsonData = pm.response.json();\r\n\r\n// Сохраняем ID созданного пользователя\r\npm.collectionVariables.set(\"userId\", jsonData.id);\r\n\r\n// Проверяем статус ответа\r\npm.test(\"Status code is 201\", function () {\r\n    pm.response.to.have.status(201);\r\n});\r\n\r\n// Проверяем наличие ID\r\npm.test(\"Response contains user ID\", function () {\r\n    pm.expect(jsonData).to.have.property(\"id\");\r\n});\r\n\r\n// Проверяем тип ID\r\npm.test(\"User ID is a number\", function () {\r\n    pm.expect(jsonData.id).to.be.a(\"number\");\r\n});\r\n\r\n// Проверяем, что переменная коллекции сохранила ID\r\npm.test(\"Collection variable userId is saved\", function () {\r\n    pm.expect(pm.collectionVariables.get(\"userId\")).to.eql(jsonData.id);\r\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\": \"Test User\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://www.qabash.com/api/tools/sample-api/users",
+          "protocol": "https",
+          "host": [
+            "www",
+            "qabash",
+            "com"
+          ],
+          "path": [
+            "api",
+            "tools",
+            "sample-api",
+            "users"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": ""
+    },
+    {
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "key": "testUserId",
+      "value": ""
+    }
+  ]
+}
