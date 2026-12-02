@@ -96,7 +96,7 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"Status code is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"User ID is 1\", function () {\r\n    pm.expect(pm.response.json().id).to.eql(1);\r\n});"
+              "pm.test(\"Status code is 200\", function () {\n    pm.response.to.have.status(200);\n});\n\npm.test(\"User ID matches testUserId variable\", function () {\n    const expectedUserId = pm.collectionVariables.get(\"testUserId\");\n\n    pm.expect(expectedUserId).to.not.be.empty;\n    pm.expect(Number.isInteger(Number(expectedUserId))).to.be.true;\n    pm.expect(pm.response.json().id).to.eql(Number(expectedUserId));\n});"
             ]
           }
         }
