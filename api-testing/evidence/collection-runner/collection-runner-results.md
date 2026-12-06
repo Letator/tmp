@@ -33,4 +33,14 @@ The validation scenarios shown include missing required fields, numeric name, nu
 
 ## Evidence note
 
-The execution summary and request-level results were reviewed from two screenshots supplied during the learning session. The screenshots themselves have not been committed to this repository; this Markdown report records the visible run metrics and checks without representing itself as image evidence.
+## Screenshot evidence
+
+**Runner details — screenshot 1**
+
+![Postman Collection Runner results — details 1](runner-details_1.png)
+
+**Runner details — screenshot 2**
+
+![Postman Collection Runner results — details 2](runner-details_2.png)
+
+The two screenshots show the run summary and the request-level results. They are stored alongside this report in the same directory.
