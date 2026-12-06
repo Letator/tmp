@@ -10,17 +10,21 @@
 | [test-cases/users-list-validation.md](test-cases/users-list-validation.md) | Проверки списка пользователей JSONPlaceholder |
 | [test-cases/users-get-by-id.md](test-cases/users-get-by-id.md) | Проверки получения пользователя по ID, включая граничные значения |
 | [test-cases/create-user-validation.md](test-cases/create-user-validation.md) | Негативные проверки и валидация входных данных QA Bash Sample API |
+| [test-cases/http-methods-put-patch-delete.md](test-cases/http-methods-put-patch-delete.md) | Практические QA-сценарии и критерии проверки PUT, PATCH и DELETE |
+| [learning-notes/postman-fundamentals.md](learning-notes/postman-fundamentals.md) | Конспект изученных возможностей Postman и HTTP/API |
+| [learning-notes/final-assessment.md](learning-notes/final-assessment.md) | Итоговая проверка знаний и разбор практических сценариев |
 | [evidence/](evidence/) | Скриншоты выполнения запросов и проверок |
 
 ## Skills covered
 
 ### HTTP and REST fundamentals
-- REST API request/response structure.
-- HTTP methods: GET, POST and PUT — studied during the learning block.
+- Client/server request and response model; REST API and resource-oriented endpoints.
+- HTTP methods: GET, POST, PUT, PATCH and DELETE — semantics and QA verification approach.
 - HTTP status codes: 200, 201, 204, 400, 401, 403, 404, 422 and 500.
 - JSON request bodies and response parsing.
 - Path parameters, query parameters and request headers.
 - Authentication concepts: Bearer Token and API Key.
+- Distinguishing a successful HTTP response from correct business behavior and persisted data.
 
 ### Postman
 - Creating and organizing collections and requests.
@@ -28,9 +32,9 @@
 - Using variables in request URLs and request data.
 - Passing data between requests (request chaining).
 - Pre-request and Post-response scripts.
-- Writing JavaScript assertions with `pm.test()` and `pm.expect()`.
+- JavaScript assertions with `pm.test()`, `pm.expect()` and `pm.response.json()`.
 - Positive and negative API testing.
-- Running collections and reviewing test results.
+- Running collections with Collection Runner and reviewing test results.
 
 ## What is demonstrated by the current collection
 
@@ -38,30 +42,31 @@ The exported collection currently contains:
 - GET `/users` on JSONPlaceholder, including response structure and data checks.
 - GET `/users/{id}`, using the `testUserId` collection variable.
 - POST user creation on QA Bash Sample API, saving the returned ID to `userId`.
-- A nested POST validation group with negative and invalid-input scenarios.
+- A nested POST validation group with missing-field and invalid-input scenarios.
 
 The collection uses the `baseUrl`, `testUserId` and `userId` collection variables. The GET requests use JSONPlaceholder; the POST creation and validation requests use the separate QA Bash Sample API.
 
 ## Practice results
 
 - The users-list validation document records **6 passing checks**.
-- The learning record for the JSONPlaceholder collection run records **8/8 checks passed**. The corresponding run report/export is not currently stored as a separate evidence file in this repository.
-- The QA Bash input-validation scenarios are documented with observed responses. The document correctly distinguishes observed behavior from confirmed defects because no formal API contract was available.
+- The learning record for the JSONPlaceholder collection run records **8/8 checks passed**. The corresponding Runner report/export is not currently stored as a separate evidence file in this repository.
+- The QA Bash input-validation scenarios were executed manually in Postman. Observed responses are documented; potential validation gaps are not labelled confirmed defects because no formal API contract was available.
+- The final Postman knowledge assessment was completed with **10/10 correct answers**.
+- PUT, PATCH and DELETE were reviewed through practical QA scenarios: expected status codes, response-body checks, preservation of unchanged fields, and follow-up GET verification. These scenarios were discussed and designed, but were **not executed and captured as Postman evidence**.
 
 ## Scope and limitations
 
-- Bearer Token, API Key, headers, query parameters and environments are included in the completed learning scope, but are not all represented as standalone requests or environment exports in the current collection.
-- PUT, PATCH and DELETE have not yet been completed as a sufficiently verified Postman portfolio exercise. They are intentionally not presented as completed practical coverage.
-- JSONPlaceholder is a demo API. Simulated write responses should not be treated as proof that server-side data was persistently changed.
+- Bearer Token, API Key, headers, query parameters and environments are included in the completed learning scope, but are not all represented as standalone runnable examples or exported environment files in the current collection.
+- PUT, PATCH and DELETE semantics and verification strategies have been studied. The repository does not claim that a complete executable portfolio suite for these methods has been run.
+- JSONPlaceholder is a demo API. Simulated write responses should not be treated as proof that server-side data was persistently changed or deleted.
 - The ID range 1–10 in the GET-by-ID test cases is an exercise requirement, not a claim about a formal JSONPlaceholder API contract.
 
-## Next steps
+## Optional portfolio improvements
 
-1. Complete and verify meaningful PUT, PATCH and DELETE exercises.
-2. Add request and response evidence for those operations.
-3. Add an exported environment or clearly documented variable setup if needed.
-4. Re-run the final collection and save a consistent execution report.
+1. Run PUT, PATCH and DELETE against a stateful test API with a known contract, then save requests, assertions and execution evidence.
+2. Save a separate Collection Runner report/export for the final collection run.
+3. Add an exported environment only if it can be shared safely without secrets.
 
 ---
 
-This is a learning portfolio. It documents the work completed so far and explicitly separates demonstrated artifacts from topics that have been studied but are not yet fully represented in the collection.
+This is a learning portfolio. It separates executed tests, documented test designs, and topics verified through knowledge assessment.
