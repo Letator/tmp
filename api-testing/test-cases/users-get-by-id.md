@@ -71,9 +71,15 @@
 - **Pass:** The API returns `200 OK` and the response body contains the requested user with numeric `id = 10`.
 - **Fail:** The API returns an error status, does not return a user object, or returns a user whose `id` is missing, has the wrong type, or is not equal to `10`.
 
-## 3. Execution status
+## 3. Execution results
 
-These test cases are documented test designs. Execution results, actual response evidence, and defects are not recorded in this document yet.
+| Test case | Input | Actual result | Status |
+|---|---|---|---|
+| TC-API-000 — Variable-based GET by ID | `testUserId = 1` | `200`; returned ID matched the variable; user name `Leanne Graham` was saved/read. All 3 Postman checks passed. | PASS |
+| TC-API-002 — Upper boundary | `id = 10` | `200`; user object returned with `id = 10` and name `Clementina DuBuque`. | PASS |
+| TC-API-001 — Above upper boundary | `id = 11` | `404`; response body was the empty JSON object `{}`. | PASS |
+
+**Overall: 3 scenarios passed.** Results were supplied as execution observations in the learning session. Separate screenshot evidence has not been added to this repository.
 
 ## 4. Test design notes
 
