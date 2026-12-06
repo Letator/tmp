@@ -49,7 +49,7 @@ The collection uses the `baseUrl`, `testUserId` and `userId` collection variable
 ## Practice results
 
 - The users-list validation document records **6 passing checks**.
-- The learning record for the JSONPlaceholder collection run records **8/8 checks passed**. The corresponding Runner report/export is not currently stored as a separate evidence file in this repository.
+- An earlier learning run recorded **8/8 checks passed**. A later full Collection Runner execution, documented in [collection-runner-results.md](evidence/collection-runner/collection-runner-results.md), completed **30/30 tests passed**, with 0 failures, 0 skipped tests and 0 errors. The screenshots were reviewed in the learning session but are not committed as image files in this repository.
 - GET by ID was executed with `testUserId = 1`: status `200`, returned ID matched the variable, and the user's name was saved/read successfully (**3/3 checks passed**).
 - Boundary checks for GET by ID were executed: `id=10` returned `200` with the user object; `id=11` returned `404` with an empty JSON object (`{}`). Both matched the expected results for the exercise. Details: [users-get-by-id.md](test-cases/users-get-by-id.md).
 - The QA Bash input-validation scenarios were executed manually in Postman. Observed responses are documented; potential validation gaps are not labelled confirmed defects because no formal API contract was available.
