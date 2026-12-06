@@ -40,7 +40,7 @@
 
 The exported collection currently contains:
 - GET `/users` on JSONPlaceholder, including response structure and data checks.
-- GET `/users/{id}`, using the `testUserId` collection variable.
+- GET `/users/{id}`, using the `testUserId` collection variable. The variable-based check and boundary cases are documented with actual results.
 - POST user creation on QA Bash Sample API, saving the returned ID to `userId`.
 - A nested POST validation group with missing-field and invalid-input scenarios.
 
@@ -50,6 +50,8 @@ The collection uses the `baseUrl`, `testUserId` and `userId` collection variable
 
 - The users-list validation document records **6 passing checks**.
 - The learning record for the JSONPlaceholder collection run records **8/8 checks passed**. The corresponding Runner report/export is not currently stored as a separate evidence file in this repository.
+- GET by ID was executed with `testUserId = 1`: status `200`, returned ID matched the variable, and the user's name was saved/read successfully (**3/3 checks passed**).
+- Boundary checks for GET by ID were executed: `id=10` returned `200` with the user object; `id=11` returned `404` with an empty JSON object (`{}`). Both matched the expected results for the exercise. Details: [users-get-by-id.md](test-cases/users-get-by-id.md).
 - The QA Bash input-validation scenarios were executed manually in Postman. Observed responses are documented; potential validation gaps are not labelled confirmed defects because no formal API contract was available.
 - The final Postman knowledge assessment was completed with **10/10 correct answers**.
 - PUT, PATCH and DELETE were reviewed through practical QA scenarios: expected status codes, response-body checks, preservation of unchanged fields, and follow-up GET verification. These scenarios were discussed and designed, but were **not executed and captured as Postman evidence**.
